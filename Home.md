@@ -60,7 +60,7 @@ Run the docker image which creates a docker container and spins it up.
   
 Test to connect to the Skynet running in the docker container from another terminal window.
 
-* curl -X GET http://skynet.im/status
+* curl -X GET localhost:3000/status
   
 You should see
 

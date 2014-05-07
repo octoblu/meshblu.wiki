@@ -56,7 +56,7 @@ Build the Skynet Docker image in the skynet directory with a 'docker image name'
   
 Run the docker image which creates a docker container and spins it up.
 
-* docker run -p 49160:3000 -d <docker image name>
+* docker run -p 49160:3000 -d 'docker image name'
   
 Test to connect to the Skynet running in the docker container from another terminal window.
 

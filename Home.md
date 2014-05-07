@@ -48,10 +48,11 @@ Start up Docker.
 clone Skynet Project from GitHub
 
 * git clone https://github.com/skynetim/skynet.git
+* cd skynet
 
 Build the Skynet Docker image in the skynet directory with a 'docker image name' you choose.
 
-* docker build -t <docker image name> .
+* docker build -t 'docker image name' .
   
 Run the docker image which creates a docker container and spins it up.
 

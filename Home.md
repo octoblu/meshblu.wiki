@@ -22,50 +22,62 @@ Install OS X VirualBox from [here](https://www.virtualbox.org/wiki/Downloads)
 
 Install Homebrew by using your Applications->Utilities->Terminal to copy and paste these next lines.
 
-* ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
+```ruby
+ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
+```
   
 Install boot2docker which helps launch Docker in VirtualBox.
 
-* brew install boot2docker
-* export DOCKER_HOST=tcp://localhost:4243
-  
+```shell
+brew install boot2docker
+export DOCKER_HOST=tcp://localhost:4243
+```
+
 Install Docker.
 
-* brew install docker
-  
+```shell
+brew install docker
+```  
 Initialize VirtualBox to run Docker with boot2docker.
 
-* boot2docker init
+```shell
+boot2docker init
+```
   
 Modify the VirtualBox Machine created by boot2docker init named 'boot2docker-vm' to port forward.
 
-* VBoxManage modifyvm "boot2docker-vm" --natpf1 "guesthttp,tcp,,3000,,49160"
+> VBoxManage modifyvm "boot2docker-vm" --natpf1 "guesthttp,tcp,,3000,,49160"
   
 Start up Docker.
 
-* boot2docker up
+```shell
+boot2docker up
+```
   
 clone Skynet Project from GitHub
 
-* git clone https://github.com/skynetim/skynet.git
-* cd skynet
+```
+git clone https://github.com/skynetim/skynet.git
+cd skynet
+```
 
 Build the Skynet Docker image in the skynet directory with a 'docker image name' you choose.
 
-* docker build -t 'docker image name' .
-  
+```shell
+docker build -t 'docker image name' .
+```  
 Run the docker image which creates a docker container and spins it up.
 
-* docker run -p 49160:3000 -d 'docker image name'
+```shell
+docker run -p 49160:3000 -d 'docker image name'
+```
   
 Test to connect to the Skynet running in the docker container from another terminal window.
 
-* curl -X GET localhost:3000/status
+```shell
+curl -X GET localhost:3000/status
+```
   
 You should see
 
-* {"skynet":"online"}%
-  
-  
-
-
+> {"skynet":"online"}%

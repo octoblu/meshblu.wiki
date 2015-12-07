@@ -1,0 +1,1 @@
+The protocol adapters must follow the [request/response pattern](https://en.wikipedia.org/wiki/Request%E2%80%93response). Each request must include a unique `responseId`. The protocol adapter must wait for the response to be provided by `Meshblu Core` before sending a response to the `Client`.

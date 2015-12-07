@@ -1,11 +1,11 @@
 # Meshblu 2.0
 
 * [[Overview]]
-* [[Glossary of Terms|Glossary-of-Terms]]
+* [[Glossary of Terms]]
 * [[Meshblu Core]]
 * [[Protocol Adapter]]
-* [[CoreRequest]]
-* [[CoreResponse]]
+* [[Core Request]]
+* [[Core Response]]
 * [[Job]]
 * [[Task]]
 * [[Filter]]

@@ -1,7 +1,5 @@
 Meshblu is split into two major functions, `Commands` and `Message Streaming`. Let's take a look at the `Command` side.
 
-### Anatomy of a Job
-
 The protocol adapters must follow a [request/response pattern](https://en.wikipedia.org/wiki/Request%E2%80%93response). Every request must include a unique `responseId`. The protocol adapter must wait for the response to be provided by `Meshblu Core` before sending a response to the `Client`. 
 
 In order to maximize performance every `Command` is placed into a queue as a `Job`.

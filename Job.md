@@ -2,7 +2,7 @@ A [[Job]] is a chain of [[Filters|Filter]] and [[Tasks|Task]], using [HTTP statu
 
 When the chain of tasks reaches the "end of the line" (no other tasks to call) the [[Job]] response is created and placed in the response queue.
 
-```json
+```javascript
 ExampleJob:
   start: 'check-cache'
   tasks:
@@ -22,7 +22,7 @@ In the above example, if the response from `check-cache` is a [204](https://http
 
 A [[Filter]] is a pre-defined chain of tasks. It is defined similar to a [[Task]], using the `filter` key.
 
-```json
+```javascript
 AuthenticatedExample:
   start: 'authenticate'
   tasks:
@@ -36,3 +36,23 @@ AuthenticatedExample:
 ```
 
 In this example, when the final [[Task]] of the `authenticate` [[Filter]] is complete, the normal control flow will resume. If the filter reaches the "end of the line" (no other tasks to call) the [[Job]] response is created and placed in the response queue.
+
+### Anatomy of a Job
+
+A [[Job]] is composed of `metadata` and `data`. 
+
+#### Metadata
+Metadata is `JSON` that describes the information needed to process the job. There are two required fields, `responseId` and `jobType`. `responseId` is a unique identifier (UUID) for each request inserted into the queue. `jobType` must match a job described in the [Job Registry](https://github.com/octoblu/meshblu-core-dispatcher/blob/master/job-registry.cson). `metadata` may also contain arbitrary information to be used by the job, however it is recommended to store custom data in a descriptive namespaced key, e.g. `device`.
+
+```javascript
+metadata:
+  responseId: '4797b450-ad8e-47c3-b8dc-6b531fe5bdd6'
+  jobType: 'ExampleJob'
+  device:
+    uuid: '5853ae43-2696-4b4f-9918-e16b6338c8dc'
+```
+
+#### Data
+Data is an optional `BLOB` that contains information needed by a [[Job]] that can be parsed at the last responsible moment. This allows Meshblu to process jobs quickly, while easily allowing for arbitrarily complex datastructures, or binary data to be sent to your job. 
+
+If `JSON` is being sent as `data`, it is recommended to stringify and/or encode before sending in order to prevent Meshblu from parsing it each time the metadata is parsed.

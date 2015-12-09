@@ -2,7 +2,13 @@ A [[Job]] is a chain of [[Filters|Filter]] and [[Tasks|Task]], using [HTTP statu
 
 When the chain of tasks reaches the "end of the line" (no other tasks to call) the [[Job]] response is created and placed in the response queue.
 
-```javascript
+![](http://www.websequencediagrams.com/files/render?link=h8vXiJ7jNXeyBzgsOS6t)
+
+A [[Job]] is declared in the [Job Registry](https://github.com/octoblu/meshblu-core-dispatcher/blob/master/job-registry.cson). Data is not exchanged from task to task, the [[Job]] simply declares the control flow. This allows all [[Protocol Adapters]] to use [[Jobs|Job]] in a predictable, repeatable way.
+
+### Example Job
+
+```cson
 ExampleJob:
   start: 'check-cache'
   tasks:
@@ -16,13 +22,13 @@ ExampleJob:
       databaseCollection: 'datum'
 ```
 
-In the above example, if the response from `check-cache` is a [204](https://httpstatuses.com/204), the response will be sent to the [[Protocol Adapter]] and then returned to the `Client`. If instead `check-cache` returns a [404](https://httpstatuses.com/404), `fetch-data` will be invoked and its response will be sent to the [[Protocol Adapter]].
+In the above example, if the response from `check-cache` is a [404](https://httpstatuses.com/404), `fetch-data` will be invoked and its response will be sent to the [[Protocol Adapter]]. If instead `check-cache` returns a [204](https://httpstatuses.com/204), the response will be sent to the [[Protocol Adapter]] and then returned to the `Client`.
 
 ### Using Filters
 
 A [[Filter]] is a pre-defined chain of tasks. It is defined similar to a [[Task]], using the `filter` key.
 
-```javascript
+```cson
 AuthenticatedExample:
   start: 'authenticate'
   tasks:
@@ -44,7 +50,7 @@ A [[Job]] is composed of `metadata` and `data`.
 #### Metadata
 Metadata is `JSON` that describes the information needed to process the job. There are two required fields, `responseId` and `jobType`. `responseId` is a unique identifier (UUID) for each request inserted into the queue. `jobType` must match a job described in the [Job Registry](https://github.com/octoblu/meshblu-core-dispatcher/blob/master/job-registry.cson). `metadata` may also contain arbitrary information to be used by the job, however it is recommended to store custom data in a descriptive namespaced key, e.g. `device`.
 
-```javascript
+```cson
 metadata:
   responseId: '4797b450-ad8e-47c3-b8dc-6b531fe5bdd6'
   jobType: 'ExampleJob'

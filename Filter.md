@@ -1,0 +1,34 @@
+A [[Filter]] is named collection of common [[Tasks|Task]], e.g. `Authenticate`. [[Filters|Filter]] are declared in the [Filter Registry](https://github.com/octoblu/meshblu-core-dispatcher/blob/master/filter-registry.cson).
+
+```cson
+### Example Filter
+Authenticate:
+  start: 'check-token-black-list'
+  tasks:
+    'check-token-black-list':
+      task: 'meshblu-core-task-check-token-black-list'
+      cacheNamespace: 'meshblu-token-black-list'
+      on:
+        204: 'check-token-cache'
+    'check-token-cache':
+      task: 'meshblu-core-task-check-token-cache'
+      cacheNamespace: 'meshblu-token-cache'
+      on:
+        404: 'check-token-expensive-way'
+    'check-token-expensive-way':
+      task: 'meshblu-core-task-check-token'
+      datastoreCollection: 'devices'
+      on:
+        204: 'cache-token'
+        403: 'black-list-token'
+    'cache-token':
+      task: 'meshblu-core-task-cache-token'
+      cacheNamespace: 'meshblu-token-cache'
+    'black-list-token':
+      task: 'meshblu-core-task-black-list-token'
+      cacheNamespace: 'meshblu-token-black-list'
+      on:
+        204: 'forbid'
+    'forbid':
+      task: 'meshblu-core-task-forbidden'
+```

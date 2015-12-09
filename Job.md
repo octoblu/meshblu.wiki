@@ -4,7 +4,7 @@ When the chain of tasks reaches the "end of the line" (no other tasks to call) t
 
 ![](http://www.websequencediagrams.com/files/render?link=h8vXiJ7jNXeyBzgsOS6t)
 
-A [[Job]] is declared in the [Job Registry](https://github.com/octoblu/meshblu-core-dispatcher/blob/master/job-registry.cson). Data is not exchanged from task to task, the [[Job]] simply declares the control flow. This allows all [[Protocol Adapters]] to use [[Jobs|Job]] in a predictable, repeatable way.
+A [[Job]] is declared in the [Job Registry](https://github.com/octoblu/meshblu-core-dispatcher/blob/master/job-registry.cson). Data is not exchanged from task to task, the [[Job]] simply declares the control flow. This allows all [[Protocol Adapters|Protocol Adapter]] to use [[Jobs|Job]] in a predictable, repeatable way.
 
 ### Example Job
 

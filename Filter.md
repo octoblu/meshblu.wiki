@@ -1,7 +1,8 @@
 A [[Filter]] is named collection of common [[Tasks|Task]], e.g. `Authenticate`. [[Filters|Filter]] are declared in the [Filter Registry](https://github.com/octoblu/meshblu-core-dispatcher/blob/master/filter-registry.cson).
 
+### Example Filter 
+
 ```cson
-### Example Filter
 Authenticate:
   start: 'check-token-black-list'
   tasks:

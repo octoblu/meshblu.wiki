@@ -18,7 +18,7 @@
 
 [[Manager]] - A collection of internal methods shared across tasks
 
-[[Dispatcher]] - Processes [[Core Requests|Core-Request]] and [[Core Responses|Core-Response]]
+[[Dispatcher]] - Processes [[Request]] and [[Response]]
 
 [[Datastore]] - Accesses document storage, collection name is provided in the [[Job]] definition
 

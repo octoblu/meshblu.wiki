@@ -8,7 +8,7 @@ Each `jobType` has different required keys.
 ```json
 {
   "metadata": {
-    "responseId: "ca34277c-3c0d-41d7-b277-4383ae07d0e9",
+    "responseId": "ca34277c-3c0d-41d7-b277-4383ae07d0e9",
     "jobType": "UpdateDevice",
     "auth": {
       "uuid": "117ec079-33ea-4471-bd8e-0602d3be5bed",

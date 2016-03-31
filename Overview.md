@@ -1,6 +1,6 @@
-Meshblu aims to be a cross-protocol M2M platform. Meshblu 1.0 made that possible, however it was difficult and time consuming to support additional [[Protocol]]. Every [[Protocol Adapter]] was required to re-implement much of the logic that made Meshblu function. This caused defects, diverging implementations, and many other undesirable issues.
+Meshblu aims to be a cross-protocol M2M platform. Meshblu 1.0 made that possible, however it was difficult and time consuming to support additional [[Protocols|Protocol]]. Every [[Protocol Adapter]] was required to re-implement much of the logic that made Meshblu function. This caused defects, diverging implementations, and many other undesirable issues.
 
-Horizontal scalability was also challenging due to implementation of socket.io and messaging. Great strides were made to improve the messaging layer in Meshblu 1.0; yet there was still more to be done. 
+Horizontal scalability was also challenging due to the implementation of socket.io and messaging. Great strides were made to improve the messaging layer in Meshblu 1.0; yet there was still more to be done. 
 
 Meshblu 2.0 makes it easy to implement a [[Protocol Adapter]] quickly, with minimal code. [[Meshblu Core]] contains all database access logic and message routing/delivery. The [[Protocol Adapter]] interfaces with [[Meshblu Core]] and the client.
 

@@ -6,6 +6,6 @@ Meshblu 2.0 makes it easy to implement a [[Protocol Adapter]] quickly, with mini
 
 Meshblu 2.0 is split into two major functions, [[Job]] and [[Message]].
 
-In order to maximize performance each [[Job]] is placed into a work queue that is managed by the [[Dispatcher]]. While most of Meshblu 2.0 is currently implemented in Node.js, it is no longer strictly limited to Node.js. A [[Protocol Adapter]] may be implemented in any language as long as it adheres to the [[Job]] specification.
+In order to maximize performance each [[Job]] is placed into a work queue that is managed by the [[Dispatcher]]. While most of Meshblu 2.0 is currently implemented in Node.js, it is no longer strictly limited to Node.js. A [[Protocol Adapter]] may be implemented in any language as long as it adheres to the [[Request]]/[[Response]] specification.
 
 ![](http://www.websequencediagrams.com/files/render?link=a7iEnIodiw-YHeME4aFe)

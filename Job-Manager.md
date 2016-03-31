@@ -9,3 +9,5 @@ options =
 @jobManager.do 'request', 'response', options, (error, jobResponse) =>
   res.status(jobResponse.metadata.code).send(JSON.parse jobResponse.rawData)
 ```
+
+See [octoblu/meshblu-core-job-manager](https://github.com/octoblu/meshblu-core-job-manager) for the current implementation.

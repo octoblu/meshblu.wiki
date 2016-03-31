@@ -4,9 +4,9 @@
 
 [[Protocol Adapter]] - Service responsible for translating a [[Protocol]] into [[Meshblu Core]]
 
-[[Core Request]] - Inbound request from a protocol adapter to the core, composed of `metadata` and `data`
+[[Request]] - Inbound request from a protocol adapter to the core, composed of `metadata` and `data`
 
-[[Core Response]] - Result of a [[Core Request]], composed of `metadata` and `data`
+[[Response]] - Result of a [[Request]], composed of `metadata` and `data`
 
 [[Job Queue]] - Requests are stored for access by jobs, protocol adapters will make a blocking call to access the response
 

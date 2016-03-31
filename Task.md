@@ -1,6 +1,6 @@
 ## Basic Rules
 
-* Access a single [[Cache Namespace|Cache]] and/or [[Datastore Collection|Datastore]]
+* Access a single [[Cache]] and/or [[Datastore]]
 * Perform a single activity
 * Use HTTP status to indicate result
 * Return value of a task will not be provided to any subsequent task

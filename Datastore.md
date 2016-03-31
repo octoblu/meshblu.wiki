@@ -1,4 +1,4 @@
-A [[Datastore]] is a preconfigured object set to access an individual collection. The collection is declared in the [[Task]].
+A [[Datastore]] is a preconfigured object set to access an individual collection. The `datastoreCollection` is declared in the [[Task]].
 
 ### Example Job with Task (CSON)
 ```cson

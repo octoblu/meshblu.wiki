@@ -18,7 +18,7 @@ payload: "HI"
 meshblu:
   whitelists:
     broadcast:
-      receive: B: {}
+      received: B: {}
 ```
 
 #### Subscriptions
@@ -48,7 +48,7 @@ payload: "HI"
 meshblu:
   whitelists:
     broadcast:
-      receive: B: {}
+      received: B: {}
 ```
 
 #### Device B Configuration
@@ -56,7 +56,7 @@ meshblu:
 meshblu:
   whitelists:
     broadcast:
-      receive: C: {}
+      received: C: {}
 ```
 
 #### Subscriptions

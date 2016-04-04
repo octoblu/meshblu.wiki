@@ -3,7 +3,7 @@ Sending a message from device to device creates a series of jobs in [[Meshblu Co
 Basic Rules:
  * Only publish to Redis in `*Received` jobs
  * `Subscription*` jobs can only create other `Subscription*` jobs
- * `*Sent` jobs can only create `*Received` jobs
+ * `*Receieved` jobs can only create `*Received` jobs
 
 ## Scenario: Device `B` allows `A` to send a message
 

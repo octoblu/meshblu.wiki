@@ -69,7 +69,7 @@ meshblu:
 ```cson
 emitterUuid: "A"
 subscriberUuid: "D"
-type: "message.received"
+type: "message.sent"
 
 emitterUuid: "D"
 subscriberUuid: "D"

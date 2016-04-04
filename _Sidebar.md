@@ -17,3 +17,4 @@
 
 ### Messaging
 * [[Send Direct Message]]
+* [[Send Broadcast Message]]

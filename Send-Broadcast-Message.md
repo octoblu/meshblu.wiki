@@ -30,7 +30,7 @@ type: "broadcast.sent"
 
 emitterUuid: "B"
 subscriberUuid: "B"
-type: "message.received"
+type: "broadcast.received"
 ```
 
 ![](http://www.websequencediagrams.com/files/render?link=5WKHQa3KZa2j1T69aieJ)
@@ -68,11 +68,11 @@ type: "broadcast.sent"
 
 emitterUuid: "B"
 subscriberUuid: "B"
-type: "message.received"
+type: "broadcast.received"
 
 emitterUuid: "B"
 subscriberUuid: "C"
-type: "message.received"
+type: "broadcast.received"
 ```
 
 ![](http://www.websequencediagrams.com/files/render?link=N8lEkXUJYDIQjgfrMh2F)

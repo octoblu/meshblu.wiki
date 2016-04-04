@@ -18,3 +18,4 @@
 ### Messaging
 * [[Send Direct Message]]
 * [[Send Broadcast Message]]
+* [[Send Config Message]]

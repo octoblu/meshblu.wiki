@@ -14,6 +14,7 @@
 * [[Datastore]]
 * [[Cache]]
 * [[Job Manager]]
+* [[Scaling socket.io]]
 
 ### Messaging
 * [[Send Direct Message]]
